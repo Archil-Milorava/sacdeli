@@ -5,8 +5,11 @@ import {
   Get,
   Param,
   Post,
+  UsePipes,
+  ValidationPipe,
 } from '@nestjs/common';
 import { CreateCarDto } from './dto/cars.dto';
+import { UserDto } from './dto/user.dto';
 @Controller('cars')
 export class CarsController {
   @Get()
@@ -33,6 +36,19 @@ export class CarsController {
     return {
       success: true,
       message: `${brand} car was inserted ${count || 1} times`,
+    };
+  }
+
+  @Post('/signin')
+  @UsePipes(new ValidationPipe())
+  createUSer(@Body() userDto: UserDto) {
+    const { email, password } = userDto;
+
+    return {
+      success: true,
+      message: 'registration successfully done',
+      email,
+      password,
     };
   }
 }

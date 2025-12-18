@@ -1,10 +1,11 @@
-import { IsString, IsNumber, IsOptional } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateCarDto {
   @IsString()
   brand: string;
 
-  @IsOptional()
-  @IsNumber()
-  count?: number;
+  @IsNotEmpty()
+  count: number;
+
+
 }
